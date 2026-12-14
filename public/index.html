@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">🎓 EduManage</div>
+      <div class="nav active">Dashboard</div>
+      <div class="nav">Students</div>
+      <div class="nav">Courses</div>
+      <div class="nav">Reports</div>
+      <div class="nav">Settings</div>
+    </aside>
+
+    <main class="main">
+      <header>
+        <div>
+          <p class="eyebrow">ADMIN PANEL</p>
+          <h1>Student Management</h1>
+          <p class="muted">Manage students and academic information in one place.</p>
+        </div>
+        <button class="primary" onclick="openModal()">+ Add Student</button>
+      </header>
+
+      <section class="stats">
+        <div class="card"><span>Total Students</span><strong id="total">0</strong><small>Currently registered</small></div>
+        <div class="card"><span>Courses</span><strong id="courses">0</strong><small>Active programs</small></div>
+        <div class="card"><span>3rd Year</span><strong id="thirdYear">0</strong><small>Students this year</small></div>
+        <div class="card"><span>System Status</span><strong class="online">● Online</strong><small>API connected</small></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Students</h2>
+            <p class="muted">View and manage registered students.</p>
+          </div>
+          <input id="search" class="search" placeholder="Search students..." oninput="render()">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Student</th><th>Email</th><th>Course</th><th>Year</th><th>Action</th></tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">×</button>
+      <h2>Add New Student</h2>
+      <p class="muted">Enter student details below.</p>
+      <form id="studentForm">
+        <input name="name" placeholder="Full name" required>
+        <input name="email" type="email" placeholder="Email address" required>
+        <input name="course" placeholder="Course" required>
+        <select name="year" required>
+          <option value="">Select year</option>
+          <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>
+        </select>
+        <button class="primary" type="submit">Add Student</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
